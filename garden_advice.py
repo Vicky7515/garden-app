@@ -1,31 +1,30 @@
-# Hardcoded values for the season and plant type
-season = "summer"  # TODO: Replace with input() to allow user interaction.
-plant_type = "flower"  # TODO: Replace with input() to allow user interaction.
+# Prompt the user for the current season and plant type
+season = input("Enter the season (summer, winter, spring, autumn): ").strip().lower()
+plant_type = input("Enter the plant type (flower, vegetable, herb): ").strip().lower()
 
-# Variable to hold gardening advice
+# Store gardening advice in dictionaries for easy lookup and expansion
+season_advice = {
+    "summer": "Water your plants regularly and provide some shade.",
+    "winter": "Protect your plants from frost with covers.",
+    "spring": "Prepare the soil with compost and start planting seedlings.",
+    "autumn": "Clear fallen leaves and apply mulch to retain moisture.",
+}
+
+plant_advice = {
+    "flower": "Use fertiliser to encourage blooms.",
+    "vegetable": "Keep an eye out for pests!",
+    "herb": "Trim regularly to promote bushy growth.",
+}
+
+# Build the gardening advice using dictionary lookups with fallback defaults
 advice = ""
-
-# Determine advice based on the season
-if season == "summer":
-    advice += "Water your plants regularly and provide some shade.\n"
-elif season == "winter":
-    advice += "Protect your plants from frost with covers.\n"
-else:
-    advice += "No advice for this season.\n"
-
-# Determine advice based on the plant type
-if plant_type == "flower":
-    advice += "Use fertiliser to encourage blooms."
-elif plant_type == "vegetable":
-    advice += "Keep an eye out for pests!"
-else:
-    advice += "No advice for this type of plant."
+advice += season_advice.get(season, "No advice for this season.") + "\n"
+advice += plant_advice.get(plant_type, "No advice for this type of plant.")
 
 # Print the generated advice
-print(advice)
+print("\n" + advice)
 
 # TODO: Examples of possible features to add:
 # - Add detailed comments explaining each block of code.
 # - Refactor the code into functions for better readability and modularity.
-# - Store advice in a dictionary for multiple plants and seasons.
 # - Recommend plants based on the entered season.
